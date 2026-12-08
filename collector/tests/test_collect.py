@@ -33,10 +33,10 @@ def minimal_config(tmp_path):
                 "site": {"title": "Test", "baseUrl": "https://example.test", "locale": "en"},
                 "sources": [
                     {
-                        "id": "zgs",
+                        "id": "zhento",
                         "enabled": True,
                         "url": "https://example.test",
-                        "label": "ZGS",
+                        "label": "zhento",
                         "suite": "stable",
                         "component": "main",
                         "arch": "amd64",
@@ -62,7 +62,7 @@ def minimal_config(tmp_path):
 def test_read_config_skips_disabled_sources(minimal_config) -> None:
     site, sources = read_config(minimal_config)
     assert site["title"] == "Test"
-    assert [source.id for source in sources] == ["zgs"]
+    assert [source.id for source in sources] == ["zhento"]
 
 
 def test_read_config_rejects_a_config_with_no_enabled_source(tmp_path) -> None:
@@ -93,7 +93,7 @@ Description: newer ddm-sync
     captured = {}
 
     class Source:
-        id = "zgs"
+        id = "zhento"
         url = "https://example.test"
         suite = "stable"
         component = "main"
@@ -124,7 +124,7 @@ Description: older ddm-sync
 """
 
     class Source:
-        id = "zgs"
+        id = "zhento"
         url = "https://example.test"
         suite = "stable"
         component = "main"
@@ -138,7 +138,7 @@ Description: older ddm-sync
 
 def test_an_empty_index_is_fatal(monkeypatch) -> None:
     class Source:
-        id = "zgs"
+        id = "zhento"
         url = "https://example.test"
         suite = "stable"
         component = "main"
@@ -151,7 +151,7 @@ def test_an_empty_index_is_fatal(monkeypatch) -> None:
 
 def test_version_release_is_validated_against_the_config(monkeypatch, release_text) -> None:
     class Source:
-        id = "zgs"
+        id = "zhento"
         url = "https://example.test"
         suite = "stable"
         component = "main"
@@ -231,11 +231,11 @@ def test_build_package_record_keeps_provenance_optional() -> None:
     )
 
     class Source:
-        id = "zgs"
+        id = "zhento"
         suite = "stable"
 
     details = {"files": [], "filesStatus": "ok", "changelog": {"status": "ok"}}
     record = build_package_record(entry, Source(), details, None)
     assert record["build"] is None
-    assert record["source"] == "zgs"
+    assert record["source"] == "zhento"
     assert record["depends"] == []

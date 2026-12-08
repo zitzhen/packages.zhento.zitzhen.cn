@@ -1,11 +1,11 @@
-ZGS build log
+zhento-Software-Source build log
 upstream : https://github.com/zitzhen/patchsplit
 request  : (default branch)
 started  : 2026-12-03 13:32:47 UTC
 host     : Linux 7.0.0-1020-azure x86_64
 runner   : Linux/X64
 commit   : efa937ea35617b14d757476ebe4b4864a3dba7f6
-run      : https://github.com/zitzhen/ZGS/actions/runs/47116750217
+run      : https://github.com/zitzhen/zhento-Software-Source/actions/runs/47116750217
 --------------------------------------------------------------------------
 Cloning https://github.com/zitzhen/patchsplit
 Refreshing package indexes

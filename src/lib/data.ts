@@ -62,6 +62,10 @@ export interface SourceRecord {
   suite: string;
   component: string;
   arch: string;
+  /** Where the apt repository is maintained (its own git repository). */
+  sourceRepository?: string;
+  /** The manifest listing the upstream projects that get built. */
+  softwareList?: string;
   release: {
     origin: string;
     label: string;

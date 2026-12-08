@@ -54,6 +54,18 @@ const summary = loadSummary();
       <tr><th scope="row">{strings.misc.component}</th><td class="mono">{source.component}</td></tr>
       <tr><th scope="row">{strings.misc.architecture}</th><td class="mono">{source.arch}</td></tr>
       <tr><th scope="row">{strings.misc.releaseDate}</th><td>{formatReleaseDate(source.release.date)}</td></tr>
+      {source.sourceRepository && (
+        <tr>
+          <th scope="row">Software source</th>
+          <td><a href={source.sourceRepository}>{source.sourceRepository}</a></td>
+        </tr>
+      )}
+      {source.softwareList && (
+        <tr>
+          <th scope="row">Build manifest</th>
+          <td><a href={source.softwareList}>Software.list</a></td>
+        </tr>
+      )}
       <tr><th scope="row">Packages index SHA256</th><td><code style="font-size: 0.78rem;">{source.release.indexSha256}</code></td></tr>
     </tbody>
   </table>
@@ -70,7 +82,7 @@ const summary = loadSummary();
   <ol>
     <li>
       An upstream GitHub repository containing a <code>debian/</code> directory is
-      added to the build manifest.
+      added to <a href={source.softwareList ?? source.sourceRepository ?? baseUrl}>the build manifest</a>.
     </li>
     <li>
       A CI run clones it, installs the build dependencies, and runs

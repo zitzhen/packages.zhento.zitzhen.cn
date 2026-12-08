@@ -1,11 +1,11 @@
-ZGS build log
+zhento-Software-Source build log
 upstream : https://github.com/zitzhen/GitTune
 request  : tag=v1.6.2
 started  : 2026-12-02 08:00:00 UTC
 host     : Linux 6.8.0-azure x86_64
 runner   : Linux/X64
 commit   : abc1234567890abcdef1234567890abcdef123456
-run      : https://github.com/zitzhen/ZGS/actions/runs/46887027041
+run      : https://github.com/zitzhen/zhento-Software-Source/actions/runs/46887027041
 --------------------------------------------------------------------------
 Cloning https://github.com/zitzhen/GitTune
 Error: failed to clone https://github.com/zitzhen/GitTune

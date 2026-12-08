@@ -53,7 +53,7 @@ from debfile import (  # noqa: E402
 from debversion import DebVersion  # noqa: E402
 from logs import BuildRecord, collect_build_records  # noqa: E402
 
-USER_AGENT = "packages.apt.zitzhen.cn collector (+https://packages.apt.zitzhen.cn)"
+USER_AGENT = "packages.zhento.zitzhen.cn collector (+https://packages.zhento.zitzhen.cn)"
 RETRY_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 2.0
 DOWNLOAD_TIMEOUT = 120.0
@@ -197,6 +197,11 @@ class SourceConfig:
     logIndex: str = ""
     logRunsToScan: int = 30
     enabled: bool = True
+    # Where the repository is maintained. The manifest is the list of upstream
+    # projects the publish workflow builds; the site links both so a reader can
+    # go from a package to the repository that produced it.
+    sourceRepository: str = ""
+    softwareList: str = ""
 
 
 def read_config(path: Path) -> tuple[dict, list[SourceConfig]]:
@@ -434,6 +439,8 @@ def collect(
                 "suite": source.suite,
                 "component": source.component,
                 "arch": source.arch,
+                "sourceRepository": source.sourceRepository,
+                "softwareList": source.softwareList,
                 "release": {
                     "origin": release.origin,
                     "label": release.label,
