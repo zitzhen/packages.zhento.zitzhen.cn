@@ -1,9 +1,9 @@
 {
-  "name": "packages-apt-zitzhen-cn",
+  "name": "packages-zhento-zitzhen-cn",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Browsable web front end for the ZGS apt repository at apt.zitzhen.cn",
+  "description": "Browsable web front end for the zhento Software Source apt repository at apt.zhento.zitzhen.cn",
   "license": "AGPL-3.0-only",
   "engines": {
     "node": ">=22"

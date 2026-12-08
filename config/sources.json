@@ -1,34 +1,24 @@
 {
   "site": {
-    "title": "ZGS Packages",
-    "shortTitle": "ZGS",
-    "baseUrl": "https://packages.apt.zitzhen.cn",
+    "title": "zhento Software Source",
+    "shortTitle": "zhento",
+    "baseUrl": "https://packages.zhento.zitzhen.cn",
     "locale": "en"
   },
   "sources": [
     {
-      "id": "zgs",
+      "id": "zhento",
       "enabled": true,
-      "url": "https://apt.zitzhen.cn",
-      "label": "ZGS",
+      "url": "https://apt.zhento.zitzhen.cn",
+      "label": "zhento Software Source",
       "origin": "ZIT Studio",
       "suite": "stable",
       "component": "main",
       "arch": "amd64",
-      "logIndex": "https://apt.zitzhen.cn/log/",
-      "logRunsToScan": 30
-    },
-    {
-      "id": "kzhento",
-      "enabled": false,
-      "url": "https://apt.kzhento.zitzhen.cn",
-      "label": "kzhento",
-      "origin": "ZIT Studio",
-      "suite": "stable",
-      "component": "main",
-      "arch": "amd64",
-      "logIndex": "https://apt.kzhento.zitzhen.cn/log/",
-      "logRunsToScan": 30
+      "logIndex": "https://apt.zhento.zitzhen.cn/log/",
+      "logRunsToScan": 30,
+      "sourceRepository": "https://github.com/zitzhen/zhento-Software-Source",
+      "softwareList": "https://github.com/zitzhen/zhento-Software-Source/blob/main/Software.list"
     }
   ]
 }

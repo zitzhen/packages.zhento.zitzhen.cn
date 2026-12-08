@@ -2,7 +2,7 @@
 
 Every publish run archives one log per package at::
 
-    https://apt.zitzhen.cn/log/<date>-<run-id>/<owner>-<repo>.log
+    https://apt.zhento.zitzhen.cn/log/<date>-<run-id>/<owner>-<repo>.log
 
 The log starts with the upstream URL, the requested ref, the workflow commit and
 a link to the Actions run, and ends with the commit that was actually packaged
@@ -23,7 +23,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
-USER_AGENT = "packages.apt.zitzhen.cn collector (+https://packages.apt.zitzhen.cn)"
+USER_AGENT = "packages.zhento.zitzhen.cn collector (+https://packages.zhento.zitzhen.cn)"
 
 # Any of these means the resulting .deb has a name we can attribute.
 _BUILT_RE = re.compile(

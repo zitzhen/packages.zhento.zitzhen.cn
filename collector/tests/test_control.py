@@ -151,7 +151,7 @@ def test_malformed_numbers_do_not_raise() -> None:
 def test_release_info_parsing(release_text: str) -> None:
     info = ReleaseInfo.from_text(release_text)
     assert info.origin == "ZIT Studio"
-    assert info.label == "ZGS"
+    assert info.label == "zhento-Software-Source"
     assert info.suite == "stable"
     assert info.codename == "stable"
     assert info.architectures == ["amd64"]

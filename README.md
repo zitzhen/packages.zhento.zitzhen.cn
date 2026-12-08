@@ -1,9 +1,10 @@
-# packages.apt.zitzhen.cn
+# packages.zhento.zitzhen.cn
 
-A browsable front end for the apt repository published at
-<https://apt.zitzhen.cn>, in the spirit of packages.ubuntu.com: every package
-gets a page with its metadata, dependencies, file list, changelog, and the build
-it came from.
+A browsable front end for the apt repository published by
+[zhento-Software-Source](https://github.com/zitzhen/zhento-Software-Source) at
+<https://apt.zhento.zitzhen.cn>, in the spirit of packages.ubuntu.com: every
+package gets a page with its metadata, dependencies, file list, changelog, and
+the build it came from.
 
 The site is fully static. Nothing is queried at request time, and there is no
 server to run.
@@ -11,7 +12,7 @@ server to run.
 ## How it works
 
 ```
-apt.zitzhen.cn/dists/stable/main/binary-amd64/Packages
+apt.zhento.zitzhen.cn/dists/stable/main/binary-amd64/Packages
         │
         ├─→ collector/collect.py ──→ data/packages.json
         │            │            └─→ data/details/<source>/<name>.json
@@ -22,6 +23,12 @@ apt.zitzhen.cn/dists/stable/main/binary-amd64/Packages
 
 astro build ──→ dist/ ──→ pagefind ──→ static hosting
 ```
+
+The software source is maintained separately: `Software.list` in
+[zhento-Software-Source](https://github.com/zitzhen/zhento-Software-Source) names
+the upstream GitHub projects, and a manually triggered workflow builds an
+`amd64` `.deb` from each one and publishes the signed indexes to the bucket
+behind `apt.zhento.zitzhen.cn`. This site reads only what that workflow publishes.
 
 Two design decisions follow from the repository's actual contents:
 
@@ -68,8 +75,10 @@ node scripts/check-links.mjs   # every internal link resolves
 ## Configuration
 
 `config/sources.json` lists the apt repositories to publish. Each entry needs a
-`url`, `suite`, `component` and `arch`. Set `"enabled": false` to skip a source
-without deleting its configuration.
+`url`, `suite`, `component` and `arch`; `sourceRepository` and `softwareList`
+point a reader at the repository that maintains the archive and at its build
+manifest. Set `"enabled": false` to skip a source without deleting its
+configuration.
 
 Adding a second repository needs no code change: the routes are already
 `/<suite>/<package>/`, and every record carries its source.
@@ -92,13 +101,15 @@ deploying from CI.
 | Path | What lives there |
 |---|---|
 | `collector/` | The data collector: index parsing, `.deb` reading, log parsing, validation |
-| `config/sources.json` | Which apt repositories to publish |
+| `config/sources.json` | Which apt repositories to publish, and where they are maintained |
+| `docs/data-schema.md` | The JSON contract between the collector and the site |
 | `src/lib/` | Data access, formatting, and all user-facing strings |
 | `src/components/` | Reusable page pieces |
 | `src/pages/` | Routes; `[suite]/[pkg]/` generates the package pages |
 | `scripts/` | Build-time quality checks |
-| `docs/data-schema.md` | The JSON contract between the collector and the site |
 
 ## Licence
 
-AGPL-3.0-only, matching the repository this site describes.
+AGPL-3.0-only, matching
+[zhento-Software-Source](https://github.com/zitzhen/zhento-Software-Source), the
+repository this site describes.

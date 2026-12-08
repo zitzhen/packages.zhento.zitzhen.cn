@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://packages.apt.zitzhen.cn/sitemap-index.xml
+Sitemap: https://packages.zhento.zitzhen.cn/sitemap-index.xml
